@@ -29,7 +29,7 @@ function App() {
 
 function Header(){
   return(
-    <div style={{marginBottom:60,position:"fixed",width:"100%",zIndex:1000,height:60,border:"2px solid black",display:"flex",justifyContent:"flex-start",alignItems:"center",backgroundColor:"black"}}>
+    <div style={{position:"fixed",top:0,left:0,marginBottom:60,width:"100%",zIndex:1000,height:70,display:"flex",justifyContent:"flex-start",alignItems:"center",backgroundColor:"black"}}>
         <img src={myLogo} style={{height:40,marginLeft:70}}/>
         <div style={{marginLeft:50,width:1000,display:"flex",justifyContent:"space-around",alignItems:"center"}}>
           <Link to={"/"} style={{textDecoration:"none",color:"rgb(199, 196, 196)"}}>Home</Link>
