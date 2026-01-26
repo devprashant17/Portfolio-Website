@@ -3,17 +3,17 @@ import mobileAppDesign from './assets/mobileAppDesign.webp'
 import modernWebpage from './assets/modernWebpage.webp'
 import todo from './assets/todo.webp'
 
-export function Home({homeRef,aboutRef,skillRef,projectRef}) {
+export function Home({homeRef,aboutRef,skillRef,projectRef,footerRef,scrollTo}) {
   return <div  style={{display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center"}}>
     <div ref={homeRef} style={{ position: "relative", top: "-80px", height: "1px" }}></div>
-    <section  ><Introduction /></section>
+    <section  ><Introduction projectRef={projectRef}  footerRef={footerRef} scrollTo={scrollTo}/></section>
     <section ref={aboutRef}><AboutMe /> </section>
     <section ref={skillRef}><Skills /></section>
     <section ref={projectRef}><FeaturedProject /></section>
   </div>
 }
 
-function Introduction(){
+function Introduction({projectRef,footerRef,scrollTo}){
   const [hover1,setHover1] = useState(false);
   const [hover,setHover] = useState(false);
   return(
@@ -27,8 +27,8 @@ function Introduction(){
         <p style={{fontSize:20}}>I also teach maths for +2 passed students.</p>
 
         <div style={{marginTop:30,display:"flex",justifyContent:"center"}}>
-          <div onMouseEnter={()=>{setHover1(true)}}  onMouseLeave={()=>{setHover1(false)}} style={{cursor:"pointer",display:"flex",justifyContent:"center",marginRight:20,alignItems:"center",height:40,width:140,backgroundColor:hover1 ? "rgba(85, 230, 193,0.5)" : "rgb(85, 230, 193)",color:"white",border:hover1 ? "1px solid rgba(85, 230, 193,0.5)" : "1px solid rgb(85, 230, 193)",borderRadius:8}} ><b>View my Work</b></div>
-          <div onMouseEnter={()=>{setHover(true)}}  onMouseLeave={()=>{setHover(false)}} style={{display:"flex",justifyContent:"center",alignItems:"center",marginLeft:20,height:40,width:140,backgroundColor:hover ? "#55E6C1":"white", color:hover ? "white": "#55E6C1",cursor:"pointer",border:"1px solid #55E6C1",borderRadius:8}}><b>Get In Touch</b></div>
+          <div onClick={()=>{scrollTo(projectRef)}} onMouseEnter={()=>{setHover1(true)}}  onMouseLeave={()=>{setHover1(false)}} style={{cursor:"pointer",display:"flex",justifyContent:"center",marginRight:20,alignItems:"center",height:40,width:140,backgroundColor:hover1 ? "rgba(85, 230, 193,0.5)" : "rgb(85, 230, 193)",color:"white",border:hover1 ? "1px solid rgba(85, 230, 193,0.5)" : "1px solid rgb(85, 230, 193)",borderRadius:8}} ><b>View my Work</b></div>
+          <div onClick={()=>{scrollTo(footerRef)}} onMouseEnter={()=>{setHover(true)}}  onMouseLeave={()=>{setHover(false)}} style={{display:"flex",justifyContent:"center",alignItems:"center",marginLeft:20,height:40,width:140,backgroundColor:hover ? "#55E6C1":"white", color:hover ? "white": "#55E6C1",cursor:"pointer",border:"1px solid #55E6C1",borderRadius:8}}><b>Get In Touch</b></div>
         </div><br />
       </ div>
 

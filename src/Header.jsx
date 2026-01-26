@@ -2,22 +2,11 @@ import {useNavigate,useLocation} from 'react-router-dom'
 import myLogo from "./assets/myLogo-removebg-preview.png";
 
 
-export function Header({homeRef,aboutRef,skillRef,projectRef,footerRef}){
+export function Header({homeRef,aboutRef,skillRef,projectRef,footerRef,scrollTo}){
     const navigate = useNavigate();
     const location = useLocation();
 
-  function scrollTo(ref){
-    if(location.pathname!=='/'){
-        navigate('/');
-        setTimeout(()=>{
-            ref.current?.scrollIntoView({behavior:"smooth"});
-        },300)
-    }
-    else{
-    ref.current?.scrollIntoView({behavior:"smooth"});
-    }
 
-  }
   return(
     <div style={{position:"fixed",top:0,left:0,marginBottom:60,width:"100%",zIndex:1000,height:70,display:"flex",justifyContent:"flex-start",alignItems:"center",backgroundColor:"black"}}>
         <img onClick={()=>{scrollTo(homeRef)}} src={myLogo} style={{height:40,marginLeft:70}}/>
