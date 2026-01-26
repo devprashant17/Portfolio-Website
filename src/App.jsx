@@ -1,11 +1,14 @@
 import {useState} from 'react';
-import myLogo from "./assets/myLogo.png"
+import myLogo from "./assets/myLogo-removebg-preview.png"
 import fbLogo from "./assets/fbLogo.png"
 import igLogo from "./assets/ig.png"
 import ytLogo from "./assets/ytLogo.png"
 import linkedInLogo from "./assets/linkedInLogo.png"
 import gitLogo from "./assets/gitLogo.png"
 import mailLogo from "./assets/mailLogo.png"
+import mobileAppDesign from './assets/mobileAppDesign.webp'
+import modernWebpage from './assets/modernWebpage.webp'
+import todo from './assets/todo.webp'
 import {BrowserRouter,Routes,Route,Link} from "react-router-dom";
 
 function App() {
@@ -30,13 +33,13 @@ function App() {
 function Header(){
   return(
     <div style={{position:"fixed",top:0,left:0,marginBottom:60,width:"100%",zIndex:1000,height:70,display:"flex",justifyContent:"flex-start",alignItems:"center",backgroundColor:"black"}}>
-        <img src={myLogo} style={{height:40,marginLeft:70}}/>
+        <Link to={"/"} ><img src={myLogo} style={{height:40,marginLeft:70}}/></Link>
         <div style={{marginLeft:50,width:1000,display:"flex",justifyContent:"space-around",alignItems:"center"}}>
-          <Link to={"/"} style={{textDecoration:"none",color:"rgb(199, 196, 196)"}}>Home</Link>
-          <Link to={"/about"} style={{textDecoration:"none",color:"rgb(199, 196, 196)"}}>About</Link>
-          <Link to={"/project"} style={{textDecoration:"none",color:"rgb(199, 196, 196)"}}>Project</Link>
-          <Link to={"/ioe/notes"} style={{textDecoration:"none",color:"rgb(199, 196, 196)"}}>IOE Notes</Link>
-          <Link to={"/contact"} style={{textDecoration:"none",color:"rgb(199, 196, 196)"}}>Contact</Link>
+          <Link to={"/"} style={{textDecoration:"none",color:"white"}}>Home</Link>
+          <Link to={"/about"} style={{textDecoration:"none",color:"white"}}>About</Link>
+          <Link to={"/project"} style={{textDecoration:"none",color:"white"}}>Projects</Link>
+          <Link to={"/ioe/notes"} style={{textDecoration:"none",color:"white"}}>IOE Notes</Link>
+          <Link to={"/contact"} style={{textDecoration:"none",color:"white"}}>Contact</Link>
         </div>
     </div >
   )
@@ -143,7 +146,7 @@ function Skills(){
 }
 
 function SkillCard(props){
-  return <div style={{margin:50,padding:10,width:320,backgroundColor:"#f1f2f6",border:"1px solid gray",borderRadius:10,display:"flex",flexDirection:"column"}}>
+  return <div style={{margin:50,padding:20,width:320,backgroundColor:"#f1f2f6",border:"1px solid gray",borderRadius:10,display:"flex",flexDirection:"column"}}>
     <p style={{paddingBottom:10,color:"black",fontSize:20}}>{props.title} </p>
     <div style={{marginBottom:30}}>
       <span style={{margin:5,padding:10,backgroundColor:"#cef6df",borderRadius:10,color:"#2fd373"}}>{props.skill1}</span>
@@ -161,12 +164,12 @@ function SkillCard(props){
 
 function FeaturedProject(){
 return(
-  <div>
+  <div style={{marginTop:100}}>
     <h1 style={{display:"flex",justifyContent:"center",alignItems:"center",color:"white"}}>Featured Projects</h1>
     <div style={{display:"flex"}}>
-      <ProjectCard title={"Modern Web Application"} description={"A full-stack web application built with React and Node.js, featuring real-time updates and a beautiful responsive design."} />
-      <ProjectCard title={"Mobile App Design"} description={"A sleek mobile application interface designed in Figma and built with React Native, focused on user experience and accessibility."} />
-      <ProjectCard title={"Todo App"} description={"A sleek mobile application interface designed in Figma and built with React Native, focused on user experience and accessibility."} />
+      <ProjectCard image={modernWebpage} title={"Modern Web Application"} description={"A full-stack web application built with React and Node.js, featuring real-time updates and a beautiful responsive design."} />
+      <ProjectCard image={mobileAppDesign} title={"Mobile App Design"} description={"A sleek mobile application interface designed in Figma and built with React Native, focused on user experience and accessibility."} />
+      <ProjectCard image={todo} title={"To Do App"} description={"A sleek mobile application interface designed in Figma and built with React Native, focused on user experience and accessibility."} />
     </div>
   </div>
 )
@@ -175,10 +178,10 @@ return(
 
 function ProjectCard(props){
   return <div style={{overflow:"hidden",margin:50,width:320,backgroundColor:"#f1f2f6",border:"1px solid gray",borderRadius:10,display:"flex",flexDirection:"column"}}>
-    <img src={myLogo} alt=""/>
+    <img src={props.image} style={{height:200}} alt=""/>
     <div style={{padding:15}}>
-      <p style={{paddingBottom:10,color:"black",fontSize:20}}>{props.title} </p>
-      <p style={{paddingBottom:10,color:"black",fontSize:20,color:"gray"}}>{props.description} </p>
+      <p style={{paddingBottom:5,color:"black",fontSize:20}}>{props.title} </p>
+      <p style={{paddingBottom:10,color:"black",fontSize:18,color:"gray"}}>{props.description} </p>
       <a href="#">Link to the project on Github</a>
     </div>
     
